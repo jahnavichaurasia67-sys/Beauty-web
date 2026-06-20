@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>Pink City Salon · Jaipur Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #FAFAFA;
+      color: #1E1E2E;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    body.dark {
+      background-color: #121212;
+      color: #e0e0e0;
+    }
+    body.dark .card,
+    body.dark .sidebar,
+    body.dark .detail-card,
+    body.dark .modal-content,
+    body.dark .chat-box {
+      background: #1e1e2a;
+      color: #eee;
+      border-color: #333;
+    }
+    body.dark .hero {
+      background: linear-gradient(135deg, #2a1a2a, #1e1e2e);
+    }
+    body.dark .service-chip {
+      background: #2a2a3a;
+      color: #ddd;
+    }
+    body.dark .service-chip.active {
+      background: #E91E8C;
+      color: #fff;
+    }
+    body.dark input,
+    body.dark select {
+      background: #2a2a3a;
+      color: #fff;
+      border-color: #444;
+    }
+    body.dark .chat-message.user {
+      background: #E91E8C;
+      color: #fff;
+    }
+    body.dark .chat-message.ai {
+      background: #2a2a3a;
+      color: #eee;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(233, 30, 140, 0.15);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: #E91E8C;
+      letter-spacing: -0.5px;
+    }
+    .logo span {
+      color: #F59E0B;
+    }
+    .theme-toggle {
+      background: none;
+      border: 1px solid #E91E8C;
+      padding: 8px 16px;
+      border-radius: 40px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.2s;
+      color: inherit;
+      background: transparent;
+    }
+    .theme-toggle:hover {
+      background: #E91E8C22;
+    }
+
+    .hero {
+      background: linear-gradient(145deg, #fff5f9, #fce4ec);
+      padding: 48px 20px;
+      border-radius: 32px;
+      margin: 28px 0 32px;
+      text-align: center;
+      transition: 0.2s;
+    }
+    body.dark .hero {
+      background: linear-gradient(145deg, #2a1a2a, #1e1e2e);
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #1E1E2E;
+      margin-bottom: 8px;
+    }
+    body.dark .hero h1 {
+      color: #f0e6f0;
+    }
+    .hero h1 i {
+      color: #F59E0B;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      opacity: 0.8;
+      margin-bottom: 24px;
+    }
+    .search-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .search-bar input {
+      flex: 2 1 260px;
+      padding: 14px 20px;
+      border: 2px solid #E91E8C40;
+      border-radius: 60px;
+      font-size: 1rem;
+      background: white;
+      transition: 0.2s;
+    }
+    body.dark .search-bar input {
+      background: #1e1e2a;
+      border-color: #E91E8C60;
+      color: #fff;
+    }
+    .search-bar input:focus {
+      outline: none;
+      border-color: #E91E8C;
+      box-shadow: 0 0 0 4px #E91E8C20;
+    }
+    .search-bar button {
+      background: #E91E8C;
+      border: none;
+      color: white;
+      padding: 14px 32px;
+      border-radius: 60px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: 0.2s;
+    }
+    .search-bar button:hover {
+      background: #c2187a;
+      transform: scale(1.02);
+    }
+
+    .quick-filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin: 24px 0 12px;
+    }
+    .service-chip {
+      background: white;
+      border: 1px solid #ddd;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #1E1E2E;
+    }
+    body.dark .service-chip {
+      background: #2a2a3a;
+      border-color: #444;
+      color: #ddd;
+    }
+    .service-chip.active {
+      background: #E91E8C;
+      color: white;
+      border-color: #E91E8C;
+    }
+    .service-chip:hover {
+      background: #E91E8C;
+      color: white;
+      border-color: #E91E8C;
+    }
+
+    .chat-toggle {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #E91E8C;
+      color: white;
+      border: none;
+      border-radius: 60px;
+      padding: 16px 24px;
+      font-weight: 600;
+      cursor: pointer;
+      z-index: 999;
+      box-shadow: 0 8px 25px rgba(233, 30, 140, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: 0.3s;
+    }
+    .chat-toggle:hover {
+      transform: scale(1.05);
+      background: #c2187a;
+    }
+
+    .chat-box {
+      position: fixed;
+      bottom: 100px;
+      right: 30px;
+      width: 380px;
+      max-width: 90vw;
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+      z-index: 1000;
+      display: none;
+      flex-direction: column;
+      max-height: 500px;
+      border: 1px solid #f0e6ee;
+      overflow: hidden;
+    }
+    .chat-box.active {
+      display: flex;
+    }
+    .chat-header {
+      background: #E91E8C;
+      color: white;
+      padding: 16px 20px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .chat-header button {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .chat-messages {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+      max-height: 300px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .chat-message {
+      padding: 10px 16px;
+      border-radius: 16px;
+      max-width: 85%;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    .chat-message.user {
+      background: #E91E8C;
+      color: white;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+    .chat-message.ai {
+      background: #f0e6ee;
+      color: #1E1E2E;
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+    body.dark .chat-message.ai {
+      background: #2a2a3a;
+      color: #eee;
+    }
+    .chat-input-area {
+      display: flex;
+      gap: 8px;
+      padding: 12px 16px;
+      border-top: 1px solid #f0e6ee;
+    }
+    .chat-input-area input {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 40px;
+      border: 1px solid #ddd;
+      font-size: 0.9rem;
+    }
+    body.dark .chat-input-area input {
+      background: #2a2a3a;
+      border-color: #444;
+      color: #fff;
+    }
+    .chat-input-area button {
+      background: #E91E8C;
+      border: none;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 40px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .typing-indicator {
+      display: none;
+      padding: 8px 16px;
+      color: #999;
+      font-style: italic;
+      font-size: 0.85rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      margin: 36px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-title i {
+      color: #F59E0B;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 28px;
+      margin: 20px 0 40px;
+    }
+    .card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+      transition: 0.25s ease;
+      border: 1px solid #f0e6ee;
+    }
+    body.dark .card {
+      border-color: #2a2a3a;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 30px rgba(233, 30, 140, 0.12);
+    }
+    .card-img {
+      height: 160px;
+      background: #f0e6ee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: #E91E8C;
+      background-image: linear-gradient(145deg, #ffe6f0, #ffd9e8);
+    }
+    body.dark .card-img {
+      background: #2a1a2a;
+    }
+    .card-body {
+      padding: 18px 18px 20px;
+    }
+    .card-body h3 {
+      font-weight: 600;
+      font-size: 1.2rem;
+    }
+    .card-body .rating {
+      color: #F59E0B;
+      font-weight: 600;
+      margin: 4px 0;
+    }
+    .card-body .location {
+      font-size: 0.9rem;
+      opacity: 0.7;
+      margin: 4px 0 8px;
+    }
+    .card-body .services-tag {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 12px;
+    }
+    .card-body .services-tag span {
+      background: #f0e6ee;
+      padding: 2px 12px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 500;
+    }
+    body.dark .card-body .services-tag span {
+      background: #2a2a3a;
+    }
+    .btn-book {
+      background: #E91E8C;
+      border: none;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 40px;
+      font-weight: 600;
+      width: 100%;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-book:hover {
+      background: #c2187a;
+    }
+
+    .listing-wrap {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+    .sidebar {
+      flex: 0 0 240px;
+      background: white;
+      padding: 20px 16px;
+      border-radius: 24px;
+      border: 1px solid #f0e6ee;
+      height: fit-content;
+    }
+    body.dark .sidebar {
+      border-color: #2a2a3a;
+    }
+    .sidebar h4 {
+      margin-bottom: 16px;
+    }
+    .filter-group {
+      margin-bottom: 20px;
+    }
+    .filter-group label {
+      display: block;
+      font-weight: 500;
+      margin: 8px 0 4px;
+    }
+    .filter-group select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 30px;
+      border: 1px solid #ddd;
+      background: white;
+      cursor: pointer;
+    }
+    body.dark .filter-group select {
+      background: #1e1e2a;
+      border-color: #444;
+      color: #fff;
+    }
+
+    .detail-card {
+      background: white;
+      border-radius: 28px;
+      padding: 24px;
+      border: 1px solid #f0e6ee;
+      margin: 24px 0;
+    }
+    body.dark .detail-card {
+      border-color: #2a2a3a;
+    }
+    .detail-gallery {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 16px 0;
+    }
+    .detail-gallery .thumb {
+      width: 80px;
+      height: 80px;
+      background: #f0e6ee;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+    }
+    .service-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 12px 0;
+    }
+    .service-item {
+      background: #f8f0f5;
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-weight: 500;
+    }
+    body.dark .service-item {
+      background: #2a2a3a;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+    .modal.active {
+      display: flex;
+    }
+    .modal-content {
+      background: white;
+      max-width: 440px;
+      width: 100%;
+      padding: 32px 28px;
+      border-radius: 40px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+      position: relative;
+    }
+    body.dark .modal-content {
+      background: #1e1e2a;
+    }
+    .modal-content h2 {
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 20px;
+    }
+    .modal-content label {
+      font-weight: 500;
+      display: block;
+      margin: 12px 0 4px;
+    }
+    .modal-content input,
+    .modal-content select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 40px;
+      border: 1px solid #ddd;
+      margin-bottom: 4px;
+    }
+    body.dark .modal-content input,
+    body.dark .modal-content select {
+      background: #2a2a3a;
+      border-color: #444;
+      color: #fff;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .modal-actions button {
+      flex: 1;
+      padding: 12px;
+      border-radius: 40px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-confirm {
+      background: #16A34A;
+      color: white;
+    }
+    .btn-cancel {
+      background: #eee;
+      color: #1E1E2E;
+    }
+    body.dark .btn-cancel {
+      background: #333;
+      color: #eee;
+    }
+    .success-msg {
+      display: none;
+      text-align: center;
+      padding: 20px 0;
+    }
+    .success-msg i {
+      font-size: 4rem;
+      color: #16A34A;
+    }
+
+    .trending-badge {
+      background: #F59E0B;
+      color: white;
+      font-size: 0.7rem;
+      padding: 2px 12px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    .no-results {
+      text-align: center;
+      padding: 60px 20px;
+      font-size: 1.2rem;
+      color: #999;
+      grid-column: 1 / -1;
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 0 20px;
+      border-top: 1px solid #f0e6ee;
+      margin-top: 40px;
+      opacity: 0.7;
+      font-size: 0.9rem;
+    }
+    body.dark footer {
+      border-color: #2a2a3a;
+    }
+
+    @media (max-width: 700px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .sidebar {
+        flex: 1 1 100%;
+      }
+      .chat-box {
+        width: 90vw;
+        right: 5vw;
+        bottom: 80px;
+      }
+      .chat-toggle {
+        bottom: 20px;
+        right: 20px;
+        padding: 12px 18px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="logo">🌸 Pink<span>City</span> Salon</div>
+      <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i> <span>Dark</span></button>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <h1><i class="fas fa-spa"></i> Find & Book the Best Salon in Jaipur</h1>
+      <p>✨ Jaipur's favourite beauty marketplace — powered by AI ✨</p>
+      <div class="search-bar">
+        <input type="text" id="globalSearch" placeholder="Search by salon, service, or locality...">
+        <button id="searchBtn"><i class="fas fa-search"></i> Search</button>
+      </div>
+      <div class="quick-filters" id="quickFilters">
+        <span class="service-chip active" data-filter="all">All</span>
+        <span class="service-chip" data-filter="Haircut">💇 Haircut</span>
+        <span class="service-chip" data-filter="Facial">✨ Facial</span>
+        <span class="service-chip" data-filter="Bridal">👰 Bridal</span>
+        <span class="service-chip" data-filter="Spa">🧖 Spa</span>
+        <span class="service-chip" data-filter="Waxing">🍯 Waxing</span>
+      </div>
+    </section>
+
+    <!-- FEATURED -->
+    <div class="section-title"><i class="fas fa-crown"></i> Featured Salons in Jaipur</div>
+    <div class="card-grid" id="featuredGrid"></div>
+
+    <!-- TRENDING -->
+    <div class="section-title"><i class="fas fa-fire" style="color:#F59E0B;"></i> 🔥 Trending in Jaipur</div>
+    <div class="card-grid" id="trendingGrid"></div>
+
+    <!-- LISTING -->
+    <div class="section-title"><i class="fas fa-list-ul"></i> All Salons <span style="font-size:1rem; font-weight:400; opacity:0.7;">— browse & book</span></div>
+    <div class="listing-wrap">
+      <aside class="sidebar" id="filterSidebar">
+        <h4><i class="fas fa-sliders-h"></i> Filters</h4>
+        <div class="filter-group">
+          <label>Service</label>
+          <select id="filterService">
+            <option value="all">All Services</option>
+            <option value="Haircut">Haircut</option>
+            <option value="Facial">Facial</option>
+            <option value="Bridal">Bridal</option>
+            <option value="Spa">Spa</option>
+            <option value="Waxing">Waxing</option>
+            <option value="Threading">Threading</option>
+            <option value="Hair Color">Hair Color</option>
+            <option value="Mehendi">Mehendi</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Min Rating</label>
+          <select id="filterRating">
+            <option value="0">All Ratings</option>
+            <option value="4.5">4.5+ ★</option>
+            <option value="4.0">4.0+ ★</option>
+            <option value="3.5">3.5+ ★</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Area</label>
+          <select id="filterArea">
+            <option value="all">All Areas</option>
+            <option value="C-Scheme">C-Scheme</option>
+            <option value="Malviya Nagar">Malviya Nagar</option>
+            <option value="Vaishali Nagar">Vaishali Nagar</option>
+            <option value="Mansarovar">Mansarovar</option>
+            <option value="Tonk Road">Tonk Road</option>
+            <option value="Civil Lines">Civil Lines</option>
+          </select>
+        </div>
+        <button id="applyFilters" style="width:100%; background:#E91E8C; border:none; color:white; padding:12px; border-radius:40px; font-weight:600; margin-top:12px; cursor:pointer;">Apply Filters</button>
+        <button id="clearFilters" style="width:100%; background:transparent; border:1px solid #ddd; color:inherit; padding:10px; border-radius:40px; font-weight:500; margin-top:8px; cursor:pointer;">Clear All</button>
+      </aside>
+      <div style="flex:1;">
+        <div class="card-grid" id="listingGrid"></div>
+      </div>
+    </div>
+
+    <!-- DETAIL -->
+    <div class="detail-card" id="detailExample">
+      <h2>🌸 Royal Touch Beauty Salon <span style="font-size:1rem; font-weight:400; color:#F59E0B;">★ 4.8</span></h2>
+      <div class="detail-gallery">
+        <div class="thumb"><i class="fas fa-image"></i></div>
+        <div class="thumb"><i class="fas fa-image"></i></div>
+        <div class="thumb"><i class="fas fa-image"></i></div>
+        <div class="thumb"><i class="fas fa-image"></i></div>
+      </div>
+      <p><i class="fas fa-map-pin"></i> C-Scheme, Jaipur</p>
+      <div class="service-list">
+        <span class="service-item">💇 Haircut ₹200</span>
+        <span class="service-item">✨ Facial ₹500</span>
+        <span class="service-item">👰 Bridal ₹2000</span>
+        <span class="service-item">🧵 Threading ₹150</span>
+      </div>
+      <p><strong>About:</strong> ✨ AI-Generated: Royal Touch is Jaipur's premier bridal destination. With over a decade of experience, we specialize in traditional Rajasthani bridal makeup using organic products. Our team of expert artists ensures you look royal on your special day. 🌸</p>
+      <div style="margin:16px 0;"><i class="fas fa-map"></i> 📍 Google Maps: C-Scheme, Jaipur</div>
+      <button class="btn-book" id="openBookingBtn"><i class="fas fa-calendar-check"></i> Book Appointment</button>
+    </div>
+
+    <footer>
+      <p>🌸 Pink City Salon Marketplace · Jaipur, Rajasthan · AI Startup Buildathon 2026</p>
+    </footer>
+  </div>
+
+  <!-- AI CHAT BUTTON -->
+  <button class="chat-toggle" id="chatToggle">
+    <i class="fas fa-robot"></i> AI Assistant
+  </button>
+
+  <!-- AI CHAT BOX -->
+  <div class="chat-box" id="chatBox">
+    <div class="chat-header">
+      <span><i class="fas fa-robot"></i> 🤖 Salon AI Assistant</span>
+      <button id="closeChatBtn">&times;</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-message ai">👋 Hi! I'm your AI salon assistant. Ask me anything like:<br>• "Find me a budget salon near Malviya Nagar"<br>• "Best salon for bridal makeup"<br>• "Salons with facial under ₹500"</div>
+    </div>
+    <div class="typing-indicator" id="typingIndicator">🤖 AI is thinking...</div>
+    <div class="chat-input-area">
+      <input type="text" id="chatInput" placeholder="Ask me about salons...">
+      <button id="sendChatBtn"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <!-- BOOKING MODAL -->
+  <div class="modal" id="bookingModal">
+    <div class="modal-content">
+      <h2>📅 Book Appointment</h2>
+      <div id="bookingForm">
+        <label>Service</label>
+        <select id="bookService">
+          <option>Haircut</option>
+          <option>Facial</option>
+          <option>Bridal</option>
+          <option>Spa</option>
+          <option>Waxing</option>
+          <option>Threading</option>
+        </select>
+        <label>Date</label>
+        <input type="date" id="bookDate">
+        <label>Time slot</label>
+        <select id="bookTime">
+          <option>10:00 AM</option>
+          <option>11:30 AM</option>
+          <option>1:00 PM</option>
+          <option>3:30 PM</option>
+          <option>5:00 PM</option>
+          <option>7:00 PM</option>
+        </select>
+        <label>Name</label>
+        <input type="text" id="bookName" placeholder="Your name">
+        <label>Phone</label>
+        <input type="text" id="bookPhone" placeholder="Phone number">
+        <div class="modal-actions">
+          <button class="btn-cancel" id="closeModalBtn">Cancel</button>
+          <button class="btn-confirm" id="confirmBookingBtn">Confirm</button>
+        </div>
+      </div>
+      <div class="success-msg" id="successMsg">
+        <i class="fas fa-check-circle"></i>
+        <h3>✅ Booking confirmed!</h3>
+        <p>We'll send a reminder to your phone.</p>
+        <button class="btn-book" style="margin-top:16px; width:auto; padding:10px 30px;" id="closeSuccessBtn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ----- SALON DATA -----
+      const salons = [{
+        id: 1,
+        name: "Royal Touch Beauty Salon",
+        area: "C-Scheme",
+        rating: 4.8,
+        services: ["Haircut", "Facial", "Bridal", "Threading"],
+        priceRange: "₹200–₹5000",
+        img: "💄",
+        description: "✨ AI-Generated: Royal Touch is Jaipur's premier bridal destination. With over a decade of experience, we specialize in traditional Rajasthani bridal makeup using organic products. Our team of expert artists ensures you look royal on your special day. 🌸"
+      }, {
+        id: 2,
+        name: "Pink City Glam Studio",
+        area: "Malviya Nagar",
+        rating: 4.6,
+        services: ["Hair Color", "Spa", "Waxing", "Nail Art"],
+        priceRange: "₹300–₹3000",
+        img: "💅",
+        description: "✨ AI-Generated: Pink City Glam brings international trends to Jaipur. Our certified stylists excel in balayage, keratin treatments, and luxury spa experiences. Enjoy a complimentary herbal tea with every service! 🍵"
+      }, {
+        id: 3,
+        name: "Lakshmi Bridal House",
+        area: "Vaishali Nagar",
+        rating: 4.9,
+        services: ["Bridal Makeup", "Mehendi", "Saree Draping"],
+        priceRange: "₹2000–₹2500",
+        img: "👰",
+        description: "✨ AI-Generated: Award-winning bridal studio trusted by 500+ brides. We offer customized makeup trials, natural Mehendi designs, and authentic saree draping. Your dream wedding look starts here! 💍"
+      }, {
+        id: 4,
+        name: "NatureCure Wellness Salon",
+        area: "Mansarovar",
+        rating: 4.5,
+        services: ["Organic Facial", "Hair Spa", "Body Massage"],
+        priceRange: "₹500–₹4000",
+        img: "🌿",
+        description: "✨ AI-Generated: NatureCure uses 100% organic, chemical-free products sourced from Rajasthan's herbal gardens. Our signature 'Pink City Glow' facial uses rose petals and saffron for radiant skin. 🌹"
+      }, {
+        id: 5,
+        name: "Style Hub Unisex Salon",
+        area: "Tonk Road",
+        rating: 4.4,
+        services: ["Haircut", "Beard", "Facial", "Threading"],
+        priceRange: "₹150–₹1500",
+        img: "✂️",
+        description: "✨ AI-Generated: Style Hub is Jaipur's most affordable unisex salon. From trendy fades to classic cuts, our barbers and stylists deliver quality service without breaking the bank. Walk-ins welcome! 💈"
+      }, {
+        id: 6,
+        name: "Glamour Zone",
+        area: "Civil Lines",
+        rating: 4.7,
+        services: ["Hair Extensions", "Keratin", "Smoothening"],
+        priceRange: "₹1000–₹8000",
+        img: "✨",
+        description: "✨ AI-Generated: Premium hair studio specializing in extensions and smoothing treatments. We use Brazilian keratin and Japanese straightening techniques. Book a consultation for your dream hair transformation! 💇‍♀️"
+      }];
+
+      const featuredIds = [1, 3, 6];
+      const trendingIds = [2, 4, 5];
+
+      // ----- RENDER FUNCTION -----
+      function renderCards(data, target, trending = false) {
+        if (!target) return;
+        if (data.length === 0) {
+          target.innerHTML = `<div class="no-results">😕 No salons found matching your criteria</div>`;
+          return;
+        }
+        target.innerHTML = data.map(s => `
+          <div class="card" data-id="${s.id}">
+            <div class="card-img" style="background:#fce4ec; font-size:3rem;">${s.img || '💄'}</div>
+            <div class="card-body">
+              <h3>${s.name} ${trending ? '<span class="trending-badge">🔥 Trending</span>' : ''}</h3>
+              <div class="rating"><i class="fas fa-star" style="color:#F59E0B;"></i> ${s.rating} ★</div>
+              <div class="location"><i class="fas fa-map-pin"></i> ${s.area}, Jaipur</div>
+              <div class="services-tag">${s.services.slice(0,3).map(ser => `<span>${ser}</span>`).join('')}</div>
+              <button class="btn-book book-now-btn" data-id="${s.id}"><i class="fas fa-calendar-plus"></i> Book Now</button>
+            </div>
+          </div>
+        `).join('');
+        attachBookButtons();
+      }
+
+      // ----- FILTER FUNCTION -----
+      function filterSalons() {
+        const service = document.getElementById('filterService').value;
+        const rating = parseFloat(document.getElementById('filterRating').value);
+        const area = document.getElementById('filterArea').value;
+        const searchQuery = document.getElementById('globalSearch').value.toLowerCase().trim();
+
+        let filtered = salons.filter(s => {
+          let ok = true;
+
+          // Service filter
+          if (service !== 'all') {
+            ok = ok && s.services.some(ser => ser.toLowerCase().includes(service.toLowerCase()));
+          }
+
+          // Rating filter
+          if (rating > 0) {
+            ok = ok && s.rating >= rating;
+          }
+
+          // Area filter
+          if (area !== 'all') {
+            ok = ok && s.area === area;
+          }
+
+          // Search filter
+          if (searchQuery) {
+            ok = ok && (
+              s.name.toLowerCase().includes(searchQuery) ||
+              s.area.toLowerCase().includes(searchQuery) ||
+              s.services.some(ser => ser.toLowerCase().includes(searchQuery))
+            );
+          }
+
+          return ok;
+        });
+
+        renderCards(filtered, listingGrid);
+        return filtered;
+      }
+
+      // ----- BOOK BUTTONS -----
+      function attachBookButtons() {
+        document.querySelectorAll('.book-now-btn').forEach(btn => {
+          btn.removeEventListener('click', handleBookClick);
+          btn.addEventListener('click', handleBookClick);
+        });
+      }
+
+      function handleBookClick(e) {
+        e.stopPropagation();
+        document.getElementById('bookingModal').classList.add('active');
+        document.getElementById('bookingForm').style.display = 'block';
+        document.getElementById('successMsg').style.display = 'none';
+      }
+
+      // ----- INITIAL RENDER -----
+      const featuredGrid = document.getElementById('featuredGrid');
+      const trendingGrid = document.getElementById('trendingGrid');
+      const listingGrid = document.getElementById('listingGrid');
+
+      renderCards(salons.filter(s => featuredIds.includes(s.id)), featuredGrid);
+      renderCards(salons.filter(s => trendingIds.includes(s.id)), trendingGrid, true);
+      renderCards(salons, listingGrid);
+
+      // ----- EVENT LISTENERS -----
+
+      // Quick filter chips (homepage)
+      document.querySelectorAll('.service-chip').forEach(chip => {
+        chip.addEventListener('click', function() {
+          document.querySelectorAll('.service-chip').forEach(c => c.classList.remove('active'));
+          this.classList.add('active');
+
+          const val = this.dataset.filter;
+          if (val === 'all') {
+            renderCards(salons, listingGrid);
+          } else {
+            const filtered = salons.filter(s =>
+              s.services.some(ser => ser.toLowerCase().includes(val.toLowerCase()))
+            );
+            renderCards(filtered, listingGrid);
+          }
+          attachBookButtons();
+        });
+      });
+
+      // Apply filters button
+      document.getElementById('applyFilters').addEventListener('click', function() {
+        filterSalons();
+      });
+
+      // Clear filters button
+      document.getElementById('clearFilters').addEventListener('click', function() {
+        document.getElementById('filterService').value = 'all';
+        document.getElementById('filterRating').value = '0';
+        document.getElementById('filterArea').value = 'all';
+        document.getElementById('globalSearch').value = '';
+        renderCards(salons, listingGrid);
+        attachBookButtons();
+
+        // Reset quick filters
+        document.querySelectorAll('.service-chip').forEach(c => c.classList.remove('active'));
+        document.querySelector('.service-chip[data-filter="all"]').classList.add('active');
+      });
+
+      // Search button
+      document.getElementById('searchBtn').addEventListener('click', function() {
+        filterSalons();
+      });
+
+      // Search on Enter key
+      document.getElementById('globalSearch').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          filterSalons();
+        }
+      });
+
+      // Filter dropdowns - auto-apply on change (optional)
+      document.getElementById('filterService').addEventListener('change', filterSalons);
+      document.getElementById('filterRating').addEventListener('change', filterSalons);
+      document.getElementById('filterArea').addEventListener('change', filterSalons);
+
+      // ----- AI CHATBOT -----
+      const chatToggle = document.getElementById('chatToggle');
+      const chatBox = document.getElementById('chatBox');
+      const closeChatBtn = document.getElementById('closeChatBtn');
+      const chatMessages = document.getElementById('chatMessages');
+      const chatInput = document.getElementById('chatInput');
+      const sendChatBtn = document.getElementById('sendChatBtn');
+      const typingIndicator = document.getElementById('typingIndicator');
+
+      function addMessage(text, sender) {
+        const div = document.createElement('div');
+        div.className = `chat-message ${sender}`;
+        div.textContent = text;
+        chatMessages.appendChild(div);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      function getAIResponse(query) {
+        const q = query.toLowerCase();
+
+        if (q.includes('budget') && (q.includes('malviya') || q.includes('nagar'))) {
+          return "💇‍♀️ Based on your budget, I recommend **Style Hub Unisex Salon** (₹150–₹1500) and **NatureCure Wellness** (₹500–₹4000) in Malviya Nagar. Both offer great value!";
+        }
+        if (q.includes('budget') && (q.includes('c-scheme') || q.includes('scheme'))) {
+          return "💎 In C-Scheme, **Royal Touch** offers premium services from ₹200–₹5000. For budget options, try **Style Hub** on Tonk Road.";
+        }
+        if (q.includes('bridal') || q.includes('makeup') || q.includes('wedding')) {
+          return "👰 For bridal makeup, **Lakshmi Bridal House** (4.9★) is the top choice in Jaipur. **Royal Touch** is also excellent for traditional Rajasthani bridal looks. Want me to book a trial?";
+        }
+        if (q.includes('facial') && q.includes('under')) {
+          return "✨ For facials under ₹500, check out **Style Hub Unisex Salon** (₹150–₹1500) and **NatureCure Wellness** (organic facials starting at ₹500). Both have great reviews!";
+        }
+        if (q.includes('haircut') || q.includes('hair') || q.includes('cut')) {
+          return "💇 For haircuts, **Style Hub** offers affordable cuts (₹150+), while **Glamour Zone** specializes in premium styling and keratin treatments. What's your budget?";
+        }
+        if (q.includes('spa') || q.includes('massage') || q.includes('relax')) {
+          return "🧖 **NatureCure Wellness** offers amazing body massages and organic spa treatments. **Pink City Glam** also has luxury spa packages. Both are highly rated!";
+        }
+        if (q.includes('best') || q.includes('top') || q.includes('recommend') || q.includes('highest')) {
+          return "🌟 Top-rated salons in Jaipur: \n1. **Lakshmi Bridal House** (4.9★) \n2. **Royal Touch** (4.8★) \n3. **Glamour Zone** (4.7★) \n4. **Pink City Glam** (4.6★)";
+        }
+        if (q.includes('near') || q.includes('location') || q.includes('area') || q.includes('locality')) {
+          return "📍 Here are salons by area: \n• **C-Scheme**: Royal Touch \n• **Malviya Nagar**: Pink City Glam, Style Hub \n• **Vaishali Nagar**: Lakshmi Bridal \n• **Mansarovar**: NatureCure \n• **Civil Lines**: Glamour Zone";
+        }
+        if (q.includes('cheap') || q.includes('affordable') || q.includes('low cost') || q.includes('economical')) {
+          return "💰 Most affordable salons: \n1. **Style Hub** (₹150–₹1500) \n2. **NatureCure** (₹500–₹4000) \n3. **Royal Touch** (₹200–₹5000)";
+        }
+        if (q.includes('premium') || q.includes('luxury') || q.includes('high end')) {
+          return "💎 Premium salons in Jaipur: \n1. **Glamour Zone** (₹1000–₹8000) \n2. **Lakshmi Bridal** (₹2000–₹2500) \n3. **Royal Touch** (₹200–₹5000)";
+        }
+        if (q.includes('hello') || q.includes('hi') || q.includes('hey')) {
+          return "👋 Hello! I'm your AI salon assistant. I can help you find the perfect salon based on budget, location, or services. What are you looking for?";
+        }
+
+        // Default response
+        return "🌸 I can help you find the perfect salon! Try asking: \n• 'Find me a budget salon near Malviya Nagar' \n• 'Best salon for bridal makeup' \n• 'Salons with facial under ₹500' \n• 'Recommend top salons in Jaipur' \n• 'Premium salons near me'";
+      }
+
+      function handleChat() {
+        const text = chatInput.value.trim();
+        if (!text) return;
+        addMessage(text, 'user');
+        chatInput.value = '';
+        typingIndicator.style.display = 'block';
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        setTimeout(() => {
+          typingIndicator.style.display = 'none';
+          const response = getAIResponse(text);
+          addMessage(response, 'ai');
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+        }, 600);
+      }
+
+      chatToggle.addEventListener('click', () => {
+        chatBox.classList.toggle('active');
+        if (chatBox.classList.contains('active')) {
+          chatInput.focus();
+        }
+      });
+
+      closeChatBtn.addEventListener('click', () => chatBox.classList.remove('active'));
+      sendChatBtn.addEventListener('click', handleChat);
+      chatInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') handleChat();
+      });
+
+      // ----- MODAL CONTROLS -----
+      const modal = document.getElementById('bookingModal');
+      document.getElementById('closeModalBtn').addEventListener('click', () => modal.classList.remove('active'));
+      document.getElementById('closeSuccessBtn').addEventListener('click', () => modal.classList.remove('active'));
+
+      document.getElementById('confirmBookingBtn').addEventListener('click', function() {
+        const name = document.getElementById('bookName').value.trim();
+        const phone = document.getElementById('bookPhone').value.trim();
+        if (!name || !phone) {
+          alert('Please enter your name and phone number');
+          return;
+        }
+        document.getElementById('bookingForm').style.display = 'none';
+        document.getElementById('successMsg').style.display = 'block';
+      });
+
+      document.getElementById('openBookingBtn').addEventListener('click', function() {
+        modal.classList.add('active');
+        document.getElementById('bookingForm').style.display = 'block';
+        document.getElementById('successMsg').style.display = 'none';
+      });
+
+      // ----- DARK MODE -----
+      const themeToggle = document.getElementById('themeToggle');
+      themeToggle.addEventListener('click', function() {
+        document.body.classList.toggle('dark');
+        const icon = this.querySelector('i');
+        const span = this.querySelector('span');
+        if (document.body.classList.contains('dark')) {
+          icon.className = 'fas fa-sun';
+          span.textContent = 'Light';
+        } else {
+          icon.className = 'fas fa-moon';
+          span.textContent = 'Dark';
+        }
+      });
+
+      // Set default date
+      document.getElementById('bookDate').valueAsDate = new Date();
+    })();
+  </script>
+</body>
+</html>
