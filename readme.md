@@ -242,10 +242,10 @@ Body Text: Poppins
 
 | Item | Status |
 |---------|---------|
-| Live Website URL | ⬜ |
-| Public GitHub Repository | ⬜ |
-| Demo Video | ⬜ |
-| AI Workflow Documentation | ⬜ |
+| Live Website URL | ✅ |
+| Public GitHub Repository | ✅ |
+| Demo Video | ✅ |
+| AI Workflow Documentation | ✅ |
 
 ---
 
@@ -297,22 +297,6 @@ Licensed under the MIT License.
 **Hackathon:** AI Startup Buildathon 2026
 
 **City:** Jaipur, Rajasthan
-
----
-
-# 📸 Screenshots
-
-## Homepage
-
-![Homepage](https://via.placeholder.com/800x400/ff69b4/ffffff?text=Homepage+Preview)
-
-## Salon Listing
-
-![Listing](https://via.placeholder.com/800x400/ff69b4/ffffff?text=Salon+Listing)
-
-## AI Chatbot
-
-![Chatbot](https://via.placeholder.com/800x400/ff69b4/ffffff?text=AI+Chatbot)
 
 ---
 
